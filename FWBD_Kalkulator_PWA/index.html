@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>FWBD Kalkulator</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a84ff"/>
+<link rel="apple-touch-icon" href="assets/icon-1024.png"/>
+<link rel="stylesheet" href="styles.css"/>
+</head><body>
+<header class="topbar"><div class="brand">
+<img id="logoPreview" src="assets/fwbd_logo.png" alt="FWBD Logo"><div><h1>FWBD Kalkulator</h1><p class="muted">Fliesen • Wand- und Bodendesign</p></div>
+</div><div class="actions"><button id="btnSave" class="primary">Speichern</button><button id="btnReset" class="ghost">Reset</button><button id="btnInstall" class="ghost">Installieren</button></div></header>
+<main class="container">
+<section class="card"><h2>Firmenkopf & Kontakt</h2><div class="grid g2">
+<label>Firmenname<input id="firmaName" value="Fliesen + Wanddesign + Bodendesign"></label>
+<label>Unterzeile/Inhaber<input id="firmaUnterzeile" value="Oliver Schmidt"></label>
+<label>Straße/Nr.<input id="firmaStrasse" value="Beethovenstraße 19"></label>
+<label>PLZ<input id="firmaPLZ" value="64653"></label>
+<label>Ort<input id="firmaOrt" value="Lorsch, Hessen"></label>
+<label>Telefon<input id="firmaTel" value="0170 3239553"></label>
+<label>E-Mail<input id="firmaEmail" value="o.s.fliesenleger@outlook.com | kontakt@fwbd.eu"></label>
+<label>Web<input id="firmaWeb" value="www.fwbd.eu"></label>
+<label>Angebots-Nr.<input id="angebotNr"></label>
+<label>Logo hochladen<input type="file" id="logoFile" accept="image/*"></label>
+</div></section>
+<section class="card"><h2>Stammdaten</h2><div class="grid g2">
+<label>Kunde / Ansprechpartner<input id="kunde" placeholder=""></label>
+<label>Ort / Baustelle<input id="ort" placeholder=""></label>
+<label>Projektbezeichnung<input id="projekt" value="Bad-Sanierung"></label>
+<label>Datum<input id="datum" type="date"></label>
+</div></section>
+<section class="card"><h2>Flächen & Formate</h2><div class="grid g3">
+<label>Bodenfläche m²<input id="flaecheBoden" type="number" step="0.1" value="15"></label>
+<label>Wandfläche m²<input id="flaecheWand" type="number" step="0.1" value="25"></label>
+<label>Format<select id="format"><option>Standard (≤ 60×60)</option><option>Großformat (60×120)</option><option>XXL (≥ 120×240)</option></select></label>
+<label>h/m² Boden<input id="hBoden" type="number" step="0.1" value="0.7"></label>
+<label>h/m² Wand<input id="hWand" type="number" step="0.1" value="0.6"></label>
+<label>Material €/m²<input id="matM2" type="number" step="0.5" value="8"></label>
+<label>Nivellier €/m²<input id="nivellierM2" type="number" step="0.5" value="0"></label>
+</div></section>
+<section class="card"><h2>Zusatzpositionen</h2><div class="grid g3">
+<label>Abdichtung m²<input id="abdichtungM2" type="number" step="0.5" value="12"></label>
+<label>Abdichtung €/m²<input id="abdichtungEur" type="number" step="1" value="18"></label>
+<label>Rückbau m²<input id="rueckbauM2" type="number" step="0.5" value="10"></label>
+<label>Rückbau €/m²<input id="rueckbauEur" type="number" step="1" value="22"></label>
+<label>An-/Abfahrt & Rüstzeit Std<input id="ruestzeit" type="number" step="0.5" value="3"></label>
+<label>Sonst. Material €<input id="sonstMat" type="number" step="1" value="50"></label>
+</div></section>
+<section class="card"><h2>Kalkulationsparameter</h2><div class="grid g3">
+<label>Interne Lohnkosten €/h<input id="lohnH" type="number" step="1" value="35"></label>
+<label>Materialaufschlag %<input id="matAuf" type="number" step="1" value="15"></label>
+<label>Gemeinkosten %<input id="gemein" type="number" step="1" value="10"></label>
+<label>Risiko %<input id="risiko" type="number" step="1" value="5"></label>
+<label>Gewinnziel %<input id="gewinn" type="number" step="1" value="15"></label>
+<label>MwSt %<input id="mwst" type="number" step="1" value="19"></label>
+</div></section>
+<section class="card"><h2>PDF-Extras</h2><div class="grid g2">
+<label><input id="wmAktiv" type="checkbox" checked> Wasserzeichen aktiv</label>
+<label>Wasserzeichen-Text<input id="wmText" value="FWBD • ENTWURF"></label>
+<label><input id="agbAktiv" type="checkbox" checked> AGB/Hinweise anhängen</label>
+<label>AGB-Text<textarea id="agbText" rows="5">1. Preise verstehen sich auf Basis der angegebenen Mengen und Annahmen.
+2. Abweichungen (Mehr-/Minderleistungen) werden nach Aufmaß abgerechnet.
+3. Zahlungsplan: 30% nach Auftrag, 40% nach Vorarbeiten, 30% nach Abnahme.
+4. Ausführung gemäß DIN-Normen und Herstellervorgaben.
+5. Angebot gültig 30 Tage ab Datum.</textarea></label>
+</div></section>
+<section class="card metrics"><div class="grid g4 tight">
+<div class="metric"><div class="label">Lohnstunden</div><div id="mLohnh" class="value">–</div></div>
+<div class="metric"><div class="label">Selbstkosten</div><div id="mSelbst" class="value">–</div></div>
+<div class="metric"><div class="label">Netto</div><div id="mNetto" class="value">–</div></div>
+<div class="metric"><div class="label">Brutto</div><div id="mBrutto" class="value">–</div></div>
+</div></section>
+<section class="card"><h2>Angebotstext (Markdown)</h2>
+<textarea id="mdOut" rows="16" class="mono"></textarea>
+<div class="btnrow"><button id="btnExportMD" class="primary">Markdown exportieren</button>
+<button id="btnPrint" class="ghost">Als PDF drucken</button>
+<button id="btnShare" class="ghost">Teilen</button></div>
+</section>
+</main>
+<footer class="footer">© FWBD – lokal gespeichert. Funktioniert offline nach „Zum Home-Bildschirm“.</footer>
+<script src="app.js" defer></script>
+</body></html>
